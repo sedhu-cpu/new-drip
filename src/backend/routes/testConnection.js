@@ -23,28 +23,25 @@ export async function testConnection(req) {
             .input("SpecificDate", sql.Date, specificDate)
             .query(`
 SELECT 
-    DivisionName,
-    YEAR(BotDate) AS [Year],
-    SUM(HeadCount)                 AS Total_HeadCount,
-    SUM(ActiveClient)              AS Total_ActiveClient,
-    SUM(DependancyPercent)         AS Total_DependancyPercent,  -- consider AVG, see note below
-    SUM(BilledSeat)                AS Total_BilledSeat,
-    SUM(ManagerRatio)              AS Total_ManagerRatio,       -- consider AVG, see note below
-    SUM(YTDJoined)                 AS Total_YTDJoined,
-    SUM(YTDLeft)                   AS Total_YTDLeft,
-    SUM(Resignation)               AS Total_Resignation,
-    SUM(ExistingClients)           AS Total_ExistingClients,
-    SUM(ExistingSeats)             AS Total_ExistingSeats,
-    SUM(ExistingActiveClients)     AS Total_ExistingActiveClients,
-    SUM(ExistingActiveSeats)       AS Total_ExistingActiveSeats,
-    SUM(NewSeats)                  AS Total_NewSeats,
-    SUM(NewClients)                AS Total_NewClients,
-    SUM(NewActiveSeats)            AS Total_NewActiveSeats,
-    SUM(NewActiveClients)          AS Total_NewActiveClients
+    DivisionName AS Divisions,
+    HeadCount AS [Head Count],
+    ActiveClient As [Active Clients],
+    DependancyPercent as [Dependency Percent],
+    BilledSeat as [Billed Seats],
+    ManagerRatio as [Manager/Ratio],
+    YTDJoined as [YTD Joined],
+    YTDLeft as [YTD Left],
+    Resignation as [Resignations],
+    ExistingClients as [Existing Clients],
+    ExistingSeats as [Exsisting Seats],
+    ExistingActiveClients as [Existing Active Clients],
+    ExistingActiveSeats as [Existing Active Seats],
+    NewClients as [New Clients],
+    NewSeats as [New Seats],
+    NewActiveClients as [New Active Clients],
+    NewActiveSeats as [New Active Seats]
 FROM BOTDashboardDivision
-WHERE BotDate = @SpecificDate
-GROUP BY DivisionName, YEAR(BotDate)
-ORDER BY [Year], DivisionName;
+WHERE BOTDate = @SpecificDate
             `);
 
         return new Response(JSON.stringify(result.recordset), {

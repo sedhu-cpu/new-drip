@@ -8,10 +8,10 @@ const availableDivisions = [
 ];
 
 const availableMetrics = [
-  "HeadCount", "ActiveClient", "BilledSeat", "DependancyPercent",
-  "ManagerRatio", "YTDJoined", "YTDLeft", "Resignation",
-  "ExistingClients", "ExistingSeats", "NewActiveClients", "NewActiveSeats",
-  "NewClients", "NewSeats"
+  "Head Count", "Active Clients", "Billed Seats", "Dependency Percent",
+  "Manager/Ratio", "YTD Joined", "YTD Left", "Resignations",
+  "Existing Clients", "Exsisting Seats", "Existing Active Clients", "Existing Active Seats" ,
+  "New Active Clients", "New Active Seats", "New Clients", "New Seats"
 ];
 
 export default function DivisionFilterPanel({ dateRange, onApplyFilters }) {
@@ -39,13 +39,16 @@ export default function DivisionFilterPanel({ dateRange, onApplyFilters }) {
     );
   }, [query, dateOptions]);
 
-  useEffect(() => {
+useEffect(() => {
+  if (selectedDate || availableDivisions.length || availableMetrics.length) {
     onApplyFilters({
       divisions: availableDivisions,
-      metrics: availableMetrics,
+      metrics:availableMetrics,
       specificDate: selectedDate
     });
-  }, [onApplyFilters, selectedDate]);
+  }
+}, [selectedDate, availableDivisions, availableMetrics]); // Only run when these actually change
+
 
   const toggleSelection = (item, list, setList) => {
     if (list.includes(item)) {
@@ -93,7 +96,7 @@ export default function DivisionFilterPanel({ dateRange, onApplyFilters }) {
     onApplyFilters({
       divisions: selectedDivisions,
       metrics: selectedMetrics,
-      specificDate: selectedDate
+      specificDate: format(selectedDate, "yyyy-MM-dd")
     });
   };
 

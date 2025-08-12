@@ -12,17 +12,25 @@
   top: 1rem;
   align-self: flex-start;
   transition: all 0.3s ease;
-  z-index: 1;
+  z-index: 10; /* ensure above other panels */
 }
 
 .division-filter-panel h3 {
   margin-bottom: 1rem;
-  font-size: 1.2rem;
+  font-size: 1.3rem;
+  font-weight: 700; /* bold titles */
   color: var(--text);
 }
 
 .filter-section {
   margin-bottom: 1.25rem;
+  position: relative; /* anchor for absolute dropdown */
+}
+
+.division-filter-panel h3,
+.filter-section > label {
+  font-weight: bold;
+  font-size: 1.1rem;
 }
 
 .checkbox-group {
@@ -44,24 +52,24 @@
   gap: 0.5rem;
   font-size: 0.95rem;
   color: var(--text);
+  cursor: pointer;
 }
 
-/* Date selector styling */
-/* Date selector styling (text input with suggestions) */
-.filter-section {
-  position: relative; /* Needed so the suggestions list positions under the input */
+.checkbox-item input[type="checkbox"] {
+  accent-color: var(--accent);
 }
 
+/* Date selector input */
 .filter-section input[type="text"] {
   width: 90%;
-  padding: 0.5rem;
+  padding: 0.5rem 0.75rem;
   border-radius: 6px;
   border: 1px solid var(--card-header);
   background-color: var(--card-bg);
   color: var(--text);
   font-size: 0.9rem;
   outline: none;
-  transition: border-color 0.2s ease, background-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 .filter-section input[type="text"]:hover {
@@ -70,36 +78,36 @@
 
 .filter-section input[type="text"]:focus {
   border-color: var(--accent);
-  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.2);
+  box-shadow: 0 0 0 2px rgba(37, 99, 235, 0.15);
 }
 
 /* Suggestions dropdown */
+/* Suggestion list floats over content */
 .suggestions {
-  position:relative;
-  top: calc(100% + 2px);
+  position: absolute;
+  top: 100%; /* directly below the input */
   left: 0;
   right: 0;
-  background-color: var(--card-bg);
-  border: 1px solid var(--card-header);
+  background-color: var(--card-bg, #1f1f2e);
+  border: 1px solid var(--card-header, #333);
   border-top: none;
   max-height: 150px;
   overflow-y: auto;
-  z-index: 5;
+  z-index: 9999; /* stay on top of everything */
   border-radius: 0 0 6px 6px;
+  padding: 0;
+  margin: 0;
+  list-style: none;
 }
 
 .suggestions li {
-  padding: 0.5rem;
-  font-size: 0.9rem;
-  color: var(--text);
+  padding: 8px 10px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
 }
 
 .suggestions li:hover {
-  background-color: var(--panel-bg);
+  background-color: var(--hover-bg, #2c2c3c);
 }
-
 
 /* Apply Button */
 .apply-button {
@@ -109,12 +117,18 @@
   padding: 0.6rem 1.2rem;
   border-radius: 8px;
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
   font-size: 0.95rem;
+  font-weight: 500;
 }
 
 .apply-button:hover {
-  background-color: #2563eb; /* A slightly darker accent for hover */
+  background-color: #2563eb;
+  transform: translateY(-1px);
+}
+
+.apply-button:active {
+  transform: translateY(0);
 }
 
 /* Select/Clear buttons */
@@ -133,9 +147,15 @@
   font-size: 0.8rem;
   color: var(--text);
   cursor: pointer;
-  transition: background-color 0.2s ease;
+  transition: background-color 0.15s ease, transform 0.1s ease;
 }
 
 .filter-actions button:hover {
   background-color: var(--card-bg);
+  transform: translateY(-1px);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(-4px); }
+  to { opacity: 1; transform: translateY(0); }
 }

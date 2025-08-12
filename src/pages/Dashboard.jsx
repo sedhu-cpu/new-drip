@@ -32,7 +32,7 @@ export default function Dashboard() {
     generateDateArray(new Date().toISOString().split('T')[0], new Date().toISOString().split('T')[0])
   );
 
-    useEffect(() => {
+  useEffect(() => {
     // Regenerate availableDates whenever dateRange changes
     setAvailableDates(generateDateArray(dateRange.startDate, dateRange.endDate));
   }, [dateRange]);
@@ -163,8 +163,23 @@ export default function Dashboard() {
         <StatGraphCard dateRange={dateRange} />
 
         <div className="division-section-wrapper">
-          <DivisionFilterPanel dateRange={dateRange}
-          onApplyFilters={setFilters} />
+          <DivisionFilterPanel
+            dateRange={dateRange}
+            onApplyFilters={(applied) => {
+              // Update filters
+              setFilters({
+                divisions: applied.divisions,
+                metrics: applied.metrics
+              });
+
+              // Update dateRange so specificDate is available in DivisionDataDisplay
+              setDateRange((prev) => ({
+                ...prev,
+                specificDate: applied.specificDate
+              }));
+            }}
+          />
+
           <DivisionDataDisplay filters={filters} dateRange={dateRange} />
         </div>
 

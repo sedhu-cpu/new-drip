@@ -94,7 +94,7 @@ export default function DivisionDataDisplay({ filters, dateRange }) {
                         <div className="division-card-content">
                             {metrics.map((metric) => {
                                 const value = currentDivisionData
-                                    ? currentDivisionData[`Total_${metric}`] ?? "-"
+                                    ? currentDivisionData[metric] ?? "-"
                                     : "-";
 
                                 return (
