@@ -1,0 +1,80 @@
+/* index.css (used as global theme manager) */
+
+:root {
+ --text: #0f172a;        
+  /* --bg: #f2f4f7;              */
+  --panel-bg: #ffffff;       
+  --card-bg: #ffffff;
+  --card-header: #e2e8f0;    
+  --sidebar-bg: #ffffff;
+  --sidebar-text: #1e293b;
+  --sidebar-hover: #e2e8f0;
+  --submenu-bg: #f8fafc;     
+  --accent: #3b82f6;
+  --border: #d1d5db;         
+}
+
+.dark-mode {
+  --text: #f4f4f5;           
+  --bg: #1e1e2f;             
+  --panel-bg: #25293c;      
+  --card-bg: #2c2f4a;        
+  --card-header: #35394d;    
+  --sidebar-bg: #25293c;
+  --sidebar-text: #f4f4f5;
+  --sidebar-hover: #35394d;
+  --submenu-bg: #2d3144;
+  --accent: #7f9cf5;
+  --border: #3b3f5c;
+}
+
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  background-color: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+}
+
+a {
+  color: #646cff;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #535bf2;
+}
+
+button {
+  border-radius: 8px;
+  border: none;
+  padding: 0.6em 1.2em;
+  font-size: 1em;
+  font-weight: 500;
+  font-family: inherit;
+  background-color: var(--panel-bg);
+  color: var(--text);
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+button:hover {
+  background-color: var(--card-header);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin: 0.5rem 0;
+}
+
+input[type="checkbox"] {
+  accent-color: var(--text);
+}

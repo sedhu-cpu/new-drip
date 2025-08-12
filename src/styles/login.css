@@ -1,0 +1,159 @@
+/* Base reset */
+body, html {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+/* ===== Login Page Scoped Styling ===== */
+.login-page {
+  background: none !important;         
+  color: unset;                        
+  min-height: 100vh;
+  overflow: hidden;
+  position: relative;
+}
+
+.login-page .background {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  z-index: -1;
+}
+
+/* Top controls */
+.login-page .controls {
+  position: absolute;
+  top: 1rem;
+  right: 1rem;
+  display: flex;
+  gap: 1rem;
+  z-index: 10;
+}
+
+.login-page .controls button,
+.login-page .controls select {
+  padding: 0.5rem 1rem;
+  border-radius: 5px;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.9rem;
+}
+
+.login-page.light .controls button,
+.login-page.light .controls select {
+  background-color: rgba(255, 255, 255, 0.8);
+  color: #000;
+}
+
+.login-page.dark .controls button,
+.login-page.dark .controls select {
+  background-color: rgba(30, 30, 30, 0.8);
+  color: #fff;
+}
+
+/* Center box */
+.login-page .login-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  z-index: 5;
+  position: relative;
+}
+
+.login-page .login-box {
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(15px);
+  -webkit-backdrop-filter: blur(15px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  padding: 2rem;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  width: 350px;
+  color: #fff;
+  text-align: center;
+}
+
+.login-page.dark .login-box {
+  background: rgba(30, 30, 30, 0.2);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.login-page .login-box h2 {
+  margin-bottom: 1.5rem;
+}
+
+.login-page .login-box input {
+  width: 93%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 0.95rem;
+}
+
+/* Button fixes to override global styles */
+.login-page .login-box button {
+  width: 100%;
+  padding: 0.6rem;
+  margin-bottom: 1rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: bold;
+  font-size: 0.95rem;
+}
+
+.login-page .login-btn {
+  background-color: #007bff;
+  color: #fff;
+}
+
+.login-page .login-btn:hover {
+  background-color: #005fcc;
+}
+
+/* Logo styling */
+.login-page .login-logo {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 1rem;
+  display: block;
+  border: 2px solid #fff;
+  box-shadow: 0 0 8px rgba(255, 255, 255, 0.4);
+}
+
+/* Social buttons */
+.login-page .social-buttons {
+  display: flex;
+  justify-content: center;
+  gap: 1rem;
+}
+
+.login-page .icon-button {
+  background-color: rgba(247, 241, 241, 0.659);
+  border: none;
+  cursor: pointer;
+  padding: 0.5rem;
+  border-radius: 50%;
+  transition: transform 0.2s ease;
+}
+
+.login-page .icon-button img {
+  width: 32px;
+  height: 32px;
+}
+
+.login-page .icon-button:hover {
+  transform: scale(1.1);
+}

@@ -1,0 +1,54 @@
+.comparison-chart-wrapper {
+  background-color: var(--card-bg);
+  padding: 1.5rem;
+  border-radius: 12px;
+  margin: 2rem;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  color: var(--text);
+  transition: background-color 0.3s ease, color 0.3s ease, transform 0.3s ease;
+  animation: fadeIn 0.4s ease-in;
+}
+
+.comparison-chart-wrapper:hover {
+  transform: scale(1.01);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.chart-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.chart-header h3 {
+  font-size: 1.2rem;
+  font-weight: 600;
+  color: var(--text);
+}
+
+.chart-dropdown {
+  padding: 0.4rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border);
+  background-color: var(--panel-bg);
+  color: var(--text);
+  font-size: 0.95rem;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.chart-dropdown:focus {
+  outline: none;
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.recharts-bar-rectangle path {
+  transition: fill 0.25s ease;
+}
+
