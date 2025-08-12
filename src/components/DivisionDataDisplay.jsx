@@ -71,7 +71,7 @@ export default function DivisionDataDisplay({ filters, dateRange }) {
         <div className="division-cards-container">
             {divisions.map((division) => {
                 const currentDivisionData = divisionData.find(
-                    (d) => d.DivisionName === division
+                    (d) => d.Divisions === division
                 );
 
                 // console.log("metrics", metrics); // Debug: See which metrics are being rendered

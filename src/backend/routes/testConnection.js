@@ -44,7 +44,6 @@ SELECT
 FROM BOTDashboardDivision
 WHERE BOTDate = @SpecificDate
 ORDER BY [Year], DivisionName;
-
             `);
 
         return new Response(JSON.stringify(result.recordset), {
