@@ -24,6 +24,7 @@ export async function testConnection(req) {
             .query(`
 SELECT 
     DivisionName AS Divisions,
+    year(BOTDate) as [Year],
     HeadCount AS [Head Count],
     ActiveClient As [Active Clients],
     DependancyPercent as [Dependency Percent],
@@ -42,6 +43,8 @@ SELECT
     NewActiveSeats as [New Active Seats]
 FROM BOTDashboardDivision
 WHERE BOTDate = @SpecificDate
+ORDER BY [Year], DivisionName;
+
             `);
 
         return new Response(JSON.stringify(result.recordset), {
