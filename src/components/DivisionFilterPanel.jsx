@@ -10,7 +10,7 @@ const availableDivisions = [
 const availableMetrics = [
   "Head Count", "Active Clients", "Billed Seats", "Dependency Percent",
   "Manager/Ratio", "YTD Joined", "YTD Left", "Resignations",
-  "Existing Clients", "Exsisting Seats", "Existing Active Clients", "Existing Active Seats" ,
+  "Existing Clients", "Exsisting Seats", "Existing Active Clients", "Existing Active Seats",
   "New Active Clients", "New Active Seats", "New Clients", "New Seats"
 ];
 
@@ -19,8 +19,14 @@ export default function DivisionFilterPanel({ dateRange, onApplyFilters }) {
 
   const [selectedDivisions, setSelectedDivisions] = useState([...availableDivisions]);
   const [selectedMetrics, setSelectedMetrics] = useState([...availableMetrics]);
-  const [query, setQuery] = useState(dateRange?.startDate || today);
-  const [selectedDate, setSelectedDate] = useState(dateRange?.startDate || today);
+  // Default to Date object, not string
+  const [selectedDate, setSelectedDate] = useState(
+    dateRange?.startDate ? new Date(dateRange.startDate) : new Date()
+  );
+  const [query, setQuery] = useState(
+    dateRange?.startDate ? format(new Date(dateRange.startDate), "dd/MM/yyyy") : format(new Date(), "dd/MM/yyyy")
+  );
+
 
   const dateOptions = useMemo(() => {
     const start = new Date(dateRange?.startDate || today);
@@ -39,15 +45,16 @@ export default function DivisionFilterPanel({ dateRange, onApplyFilters }) {
     );
   }, [query, dateOptions]);
 
-useEffect(() => {
-  if (selectedDate || availableDivisions.length || availableMetrics.length) {
-    onApplyFilters({
-      divisions: availableDivisions,
-      metrics:availableMetrics,
-      specificDate: selectedDate
-    });
-  }
-}, [selectedDate, availableDivisions, availableMetrics]); // Only run when these actually change
+  useEffect(() => {
+    if (availableDivisions.length || availableMetrics.length) {
+      onApplyFilters({
+        divisions: selectedDivisions,
+        metrics: selectedMetrics,
+        specificDate: format(new Date(today), "yyyy-MM-dd")
+      });
+      setSelectedDate(today);
+    }
+  }, [availableDivisions, availableMetrics]); // Only run when these actually change
 
 
   const toggleSelection = (item, list, setList) => {
@@ -81,16 +88,24 @@ useEffect(() => {
 
     const parsed = tryParseDate(val);
     if (parsed) {
-      setSelectedDate(format(parsed, "dd/MM/yyyy"));
+      setSelectedDate(format(parsed));
     }
   };
 
+  // const handleSuggestionClick = (date) => {
+  //   const parsed = tryParseDate(date) || new Date(date);
+  //   const formatted = format(parsed, "dd/MM/yyyy");
+  //   setQuery(formatted);
+  //   setSelectedDate(formatted);
+  // };
+
   const handleSuggestionClick = (date) => {
-    const parsed = tryParseDate(date) || new Date(date);
-    const formatted = format(parsed, "dd/MM/yyyy");
-    setQuery(formatted);
-    setSelectedDate(formatted);
+    // 'date' from suggestions is already yyyy-MM-dd
+    const parsed = new Date(date);
+    setQuery(format(parsed, "dd/MM/yyyy"));
+    setSelectedDate(parsed); // full date with day
   };
+
 
   const applyFilters = () => {
     onApplyFilters({
